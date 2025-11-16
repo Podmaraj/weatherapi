@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background Elements -->
+  <div class="sun"></div>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- 🌦 Weather App Container -->
+  <div class="container">
+    <div class="card">
+      <!-- Header -->
+      <header class="header">
+        <h1>🌦 Weather App</h1>
+      </header>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <input type="text" id="city-input" placeholder="Enter city name">
+        <button id="search-btn">
+          <img src="image/search.png" alt="Search">
+        </button>
+      </div>
+
+      <!-- Weather Info -->
+      <div class="weather-info">
+        <img src="image/clear.png" alt="Weather Icon" class="weather-icon">
+        <h2 class="temperature">--°C</h2>
+        <h3 class="city-name">Enter a city</h3>
+      </div>
+
+      <!-- Weather Details -->
+      <div class="details">
+        <div class="info-box">
+          <img src="image/humidity.png" alt="Humidity">
+          <p>Humidity</p>
+          <h4 class="humidity-value">--%</h4>
+        </div>
+
+        <div class="info-box">
+          <img src="image/wind.png" alt="Wind Speed">
+          <p>Wind Speed</p>
+          <h4 class="wind-value">-- km/h</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--JavaScript -->
+  <script>
+    const apiKey = "97091dc774e03423dbfdba823143be11"; //  Put your OpenWeatherMap API key here
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+    async function getWeather(city) {
+      const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+
+      if (response.status === 404) {
+        alert(" City not found! Please enter a valid city name.");
+        return;
+      }
+
+      const data = await response.json();
+
+      // Update weather info
+      document.querySelector(".city-name").innerText = data.name;
+      document.querySelector(".temperature").innerText = Math.round(data.main.temp) + "°C";
+      document.querySelector(".humidity-value").innerText = data.main.humidity + "%";
+      document.querySelector(".wind-value").innerText = data.wind.speed + " km/h";
+
+      // Change weather image dynamically
+      const weatherIcon = document.querySelector(".weather-icon");
+      const weather = data.weather[0].main;
+
+      if (weather === "Clouds") {
+        weatherIcon.src = "image/clouds.png";
+      } else if (weather === "Clear") {
+        weatherIcon.src = "image/clear.png";
+      } else if (weather === "Rain") {
+        weatherIcon.src = "image/rain.png";
+      } else if (weather === "Drizzle") {
+        weatherIcon.src = "image/drizzle.png";
+      } else if (weather === "Mist") {
+        weatherIcon.src = "image/mist.png";
+      } else {
+        weatherIcon.src = "image/clear.png";
+      }
+    }
+
+    // Trigger on button click
+    document.querySelector("#search-btn").addEventListener("click", () => {
+      const city = document.querySelector("#city-input").value;
+      if (city) {
+        getWeather(city);
+      } else {
+        alert("⚠️ Please enter a city name.");
+      }
+    });
+  </script>
+
+</body>
+</html>

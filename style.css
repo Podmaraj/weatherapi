@@ -1,0 +1,304 @@
+/* ===============================
+   Global Styles
+================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+  position: relative;
+  animation: skyMove 25s ease-in-out infinite alternate;
+}
+
+/* ===============================
+   Animated Sky Background
+================================= */
+@keyframes skyMove {
+  0% {
+    background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+  }
+  50% {
+    background: linear-gradient(180deg, #3a7bd5 0%, #3a6073 100%);
+  }
+  100% {
+    background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+  }
+}
+
+/* Glowing Sun */
+.sun {
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ffeb3b 0%, #ff9800 70%);
+  border-radius: 50%;
+  filter: blur(10px);
+  box-shadow: 0 0 50px 20px #ffeb3b88;
+  animation: sunGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes sunGlow {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Moving Clouds */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: moveClouds 60s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+}
+
+.cloud1 {
+  top: 20%;
+  left: -200px;
+  width: 180px;
+  height: 80px;
+  animation-delay: 0s;
+}
+.cloud1::before {
+  width: 100px;
+  height: 100px;
+  top: -30px;
+  left: 40px;
+}
+.cloud1::after {
+  width: 120px;
+  height: 90px;
+  top: -20px;
+  left: 100px;
+}
+
+.cloud2 {
+  top: 50%;
+  left: -300px;
+  width: 200px;
+  height: 90px;
+  animation-delay: 20s;
+}
+.cloud2::before {
+  width: 120px;
+  height: 120px;
+  top: -40px;
+  left: 50px;
+}
+.cloud2::after {
+  width: 150px;
+  height: 100px;
+  top: -30px;
+  left: 110px;
+}
+
+@keyframes moveClouds {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(110vw);
+  }
+}
+
+/* Floating Particles */
+@keyframes floatParticles {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: floatParticles 4s ease-in-out infinite;
+}
+
+.particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 1s; }
+.particle:nth-child(2) { top: 30%; left: 50%; animation-delay: 2s; }
+.particle:nth-child(3) { top: 60%; left: 80%; animation-delay: 3s; }
+.particle:nth-child(4) { top: 70%; left: 30%; animation-delay: 1.5s; }
+.particle:nth-child(5) { top: 10%; left: 60%; animation-delay: 2.5s; }
+
+/* ===============================
+   Weather Card
+================================= */
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+  position: relative;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 30px 25px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.search-box input {
+  width: 70%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1em;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.search-box input::placeholder {
+  color: #f0f0f0;
+}
+
+.search-box button {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.search-box button:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.search-box img {
+  width: 20px;
+  filter: brightness(0) invert(1);
+}
+
+/* Weather Info */
+.weather-info {
+  margin: 20px 0;
+}
+
+.weather-icon {
+  width: 100px;
+  height: 100px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.temperature {
+  font-size: 2.8em;
+  font-weight: 600;
+  margin-top: 10px;
+  color: #fff;
+}
+
+.city-name {
+  font-size: 1.4em;
+  opacity: 0.9;
+}
+
+/* Details Section */
+.details {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 25px;
+}
+
+.info-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info-box img {
+  width: 40px;
+  margin-bottom: 5px;
+  filter: brightness(0) invert(1);
+}
+
+.info-box p {
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.info-box h4 {
+  font-size: 1.1em;
+  margin-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .card {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .temperature {
+    font-size: 2.2em;
+  }
+
+  .weather-icon {
+    width: 80px;
+  }
+}
